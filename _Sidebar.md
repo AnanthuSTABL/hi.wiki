@@ -1,27 +1,14 @@
-# create a service
-cat <<'EOF' | sudo tee /etc/systemd/system/traytester.service
-[Unit]
-Description=Tray Tester (Dash)
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-User=pi
-Group=pi
-WorkingDirectory=/home/pi/Tray-Tester
-Environment="PYTHONPATH=/home/pi/Tray-Tester:/home/pi/Tray-Tester/src"
-ExecStart=/home/pi/miniconda3/envs/traytest/bin/python main.py
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo systemctl daemon-reload
-sudo systemctl enable traytester
-sudo systemctl start traytester
-sudo systemctl status traytester --no-pager
-# live logs:
-journalctl -u traytester -f
+(traytest) pi@traytester08:~/Tray-Tester $ sudo systemctl enable traytester
+The unit files have no installation config (WantedBy=, RequiredBy=, Also=,
+Alias= settings in the [Install] section, and DefaultInstance= for template
+units). This means they are not meant to be enabled using systemctl.
+ 
+Possible reasons for having this kind of units are:
+• A unit may be statically enabled by being symlinked from another unit's
+  .wants/ or .requires/ directory.
+• A unit's purpose may be to act as a helper for some other unit which has
+  a requirement dependency on it.
+• A unit may be started when needed via activation (socket, path, timer,
+  D-Bus, udev, scripted systemctl call, ...).
+• In case of template units, the unit is meant to be enabled with some
+  instance name specified.
